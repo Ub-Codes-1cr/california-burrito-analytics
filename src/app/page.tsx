@@ -127,10 +127,10 @@ export default function Home() {
         <button
           onClick={scrollToBurritoGPT}
           title="Jump to BurritoGPT AI Analyst"
-          className="flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold text-sm shadow-2xl shadow-orange-500/40 border-2 border-white/20 hover:scale-105 transition-all duration-300"
+          className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold text-sm shadow-2xl shadow-orange-500/40 border-2 border-white/20 hover:scale-105 transition-all duration-300 max-w-[160px]"
         >
-          <Bot size={22} />
-          <span>Ask BurritoGPT</span>
+          <Bot size={20} className="flex-shrink-0" />
+          <span className="whitespace-nowrap overflow-hidden text-ellipsis">Ask BurritoGPT</span>
         </button>
 
         {/* Scroll-to-Top — stacks above BurritoGPT pill when user scrolls */}
@@ -149,10 +149,10 @@ export default function Home() {
 
         {/* ── STICKY HEADER ── */}
         <header
-          className={`sticky top-0 z-40 p-4 sm:p-5 rounded-2xl border backdrop-blur-xl shadow-xl transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+          className={`sticky top-0 z-40 p-4 sm:p-5 rounded-2xl border backdrop-blur-xl shadow-xl transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
             isDark
-              ? 'bg-neutral-900/90 border-neutral-800 text-white'
-              : 'bg-white/90 border-slate-200 text-slate-900 shadow-slate-200/60'
+              ? 'bg-neutral-900/95 border-neutral-800 text-white'
+              : 'bg-white/95 border-slate-200 text-slate-900 shadow-slate-200/60'
           }`}
         >
           <div className="flex items-center gap-4 min-w-0">

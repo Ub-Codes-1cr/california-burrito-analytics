@@ -129,38 +129,45 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({
     }
   };
 
-  // Voice-to-Text Recognition setup
+  // Voice-to-Text Recognition — interimResults=true for near-instant transcript
   const startVoiceInput = () => {
     if (typeof window === 'undefined') return;
 
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      alert('Voice recognition is not supported in this browser. Please use Chrome/Edge.');
+      alert('Voice recognition is not supported. Please use Chrome or Edge.');
       return;
     }
 
     try {
       const recognition = new SpeechRecognition();
       recognition.continuous = false;
-      recognition.interimResults = false;
+      recognition.interimResults = true; // Show transcript immediately as user speaks
       recognition.lang = 'en-US';
 
-      recognition.onstart = () => setIsListening(true);
-      recognition.onend = () => setIsListening(false);
-      recognition.onerror = () => setIsListening(false);
+      if (isMounted.current) setIsListening(true);
+      recognition.onend = () => { if (isMounted.current) setIsListening(false); };
+      recognition.onerror = () => { if (isMounted.current) setIsListening(false); };
 
       recognition.onresult = (event: any) => {
-        const transcript = event.results[0][0].transcript;
-        if (transcript) {
-          setInput(transcript);
-          handleSend(transcript);
+        // Pick the most confident final result immediately
+        let finalTranscript = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+          }
+        }
+        if (finalTranscript && isMounted.current) {
+          setInput(finalTranscript);
+          handleSend(finalTranscript);
+          recognition.stop();
         }
       };
 
       recognition.start();
     } catch (err) {
-      console.warn('Voice recognition initialization error:', err);
-      setIsListening(false);
+      console.warn('Voice recognition error:', err);
+      if (isMounted.current) setIsListening(false);
     }
   };
 
@@ -173,6 +180,7 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({
     if (!textToSend) setInput('');
     setIsTyping(true);
 
+    // Instant response — no artificial delay
     setTimeout(() => {
       if (!isMounted.current) return;
       let botResponse = "I've analyzed the 300,000 record dataset. ";
@@ -198,61 +206,62 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({
       setMessages((prev) => [...prev, { sender: 'bot', text: botResponse }]);
       setIsTyping(false);
       speakResponse(botResponse);
-    }, 600);
+    }, 0);
   };
 
   return (
-    <div id="burritogpt-section" className={`p-6 rounded-2xl border transition-all duration-300 scroll-mt-24 ${
+    <div id="burritogpt-section" className={`p-4 sm:p-6 rounded-2xl border transition-all duration-300 scroll-mt-24 overflow-hidden ${
       isDark
         ? 'bg-neutral-900/90 border-neutral-800 text-white shadow-xl'
         : 'bg-white/90 border-slate-200 text-slate-900 shadow-md'
     }`}>
-      <div className="flex items-center justify-between mb-4 pb-3 border-b border-orange-500/20">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-500 flex items-center justify-center">
-            <Bot size={22} />
+      {/* Header row — wraps on mobile */}
+      <div className="flex flex-wrap items-start justify-between gap-3 mb-4 pb-3 border-b border-orange-500/20">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-xl bg-orange-500/20 text-orange-500 flex items-center justify-center flex-shrink-0">
+            <Bot size={20} />
           </div>
-          <div>
-            <h3 className="text-base font-black flex items-center gap-2">
-              BurritoGPT Voice-to-Text & Female Audio AI Analyst
-              <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-orange-500/20 text-orange-500 border border-orange-500/30 flex items-center gap-1">
-                <Sparkles size={10} /> Voice Enabled
+          <div className="min-w-0">
+            <h3 className="text-sm font-black flex flex-wrap items-center gap-1.5">
+              <span className="truncate">BurritoGPT AI Analyst</span>
+              <span className="text-[9px] uppercase font-bold px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-500 border border-orange-500/30 flex items-center gap-0.5 flex-shrink-0">
+                <Sparkles size={9} /> Voice
               </span>
             </h3>
-            <p className={`text-xs ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
-              Speak questions via microphone or type text to receive female voice answers
+            <p className={`text-[11px] ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
+              Speak or type — female voice replies instantly
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-shrink-0">
           {/* STOP SPEECH BUTTON */}
           {isSpeaking && (
             <button
               onClick={stopSpeech}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition-all shadow-md"
-              title="Stop Audio Speech"
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition-all shadow-md"
+              title="Stop Audio"
             >
-              <Square size={13} fill="currentColor" />
-              <span>Stop</span>
+              <Square size={12} fill="currentColor" />
+              <span className="hidden sm:inline">Stop</span>
             </button>
           )}
 
-          {/* TTS Mute/Unmute Toggle */}
+          {/* TTS Mute/Unmute — icon only on mobile */}
           <button
             onClick={() => {
               if (isSpeaking) stopSpeech();
               setTtsEnabled(!ttsEnabled);
             }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all ${
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-all ${
               ttsEnabled
                 ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30'
-                : 'bg-neutral-800 text-neutral-400 border-neutral-700'
+                : isDark ? 'bg-neutral-800 text-neutral-400 border-neutral-700' : 'bg-slate-100 text-slate-400 border-slate-300'
             }`}
-            title={ttsEnabled ? 'Mute Voice Output' : 'Enable Voice Output'}
+            title={ttsEnabled ? 'Mute Voice' : 'Enable Voice'}
           >
             {ttsEnabled ? <Volume2 size={14} className={isSpeaking && !isPaused ? 'animate-bounce text-emerald-400' : ''} /> : <VolumeX size={14} />}
-            <span>{ttsEnabled ? 'Voice On' : 'Voice Off'}</span>
+            <span className="hidden sm:inline">{ttsEnabled ? 'On' : 'Off'}</span>
           </button>
         </div>
       </div>
@@ -311,58 +320,60 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({
         )}
       </div>
 
-      {/* Input controls with Mic, Ask AI, and PAUSE/RESUME Button */}
-      <div className="flex gap-2 items-center">
+      {/* Input controls — mic | text field | Ask | Pause */}
+      <div className="flex gap-2 items-center flex-wrap sm:flex-nowrap">
+        {/* Mic button */}
         <button
           onClick={startVoiceInput}
-          className={`p-2.5 rounded-xl border transition-all flex items-center justify-center ${
+          className={`p-2.5 rounded-xl border transition-all flex-shrink-0 flex items-center justify-center ${
             isListening
               ? 'bg-rose-500 text-white border-rose-600 animate-pulse'
               : isDark
               ? 'bg-neutral-800 hover:bg-neutral-700 text-orange-400 border-neutral-700'
               : 'bg-slate-100 hover:bg-slate-200 text-orange-500 border-slate-300'
           }`}
-          title="Click to speak (Voice-to-Text)"
+          title="Tap to speak"
         >
           {isListening ? <MicOff size={16} /> : <Mic size={16} />}
         </button>
 
+        {/* Pause icon-only button — right next to mic */}
+        <button
+          onClick={togglePauseSpeech}
+          disabled={!isSpeaking}
+          className={`p-2.5 rounded-xl border transition-all flex-shrink-0 flex items-center justify-center ${
+            !isSpeaking
+              ? 'opacity-40 cursor-not-allowed ' + (isDark ? 'bg-neutral-800 text-neutral-500 border-neutral-700' : 'bg-slate-100 text-slate-400 border-slate-200')
+              : isPaused
+              ? 'bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-600 shadow-md'
+              : 'bg-amber-500 hover:bg-amber-600 text-white border-amber-600 shadow-md'
+          }`}
+          title={isPaused ? 'Resume voice' : 'Pause voice'}
+        >
+          {isPaused ? <Play size={16} fill="currentColor" /> : <Pause size={16} fill="currentColor" />}
+        </button>
+
+        {/* Text input */}
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-          placeholder={isListening ? "Listening to your voice..." : "Ask BurritoGPT or click mic to speak..."}
-          className={`flex-1 px-4 py-2.5 rounded-xl border text-xs font-medium focus:outline-none transition-all ${
+          placeholder={isListening ? 'Listening...' : 'Type or speak a question...'}
+          className={`flex-1 min-w-0 px-3 py-2.5 rounded-xl border text-xs font-medium focus:outline-none transition-all ${
             isDark
               ? 'bg-neutral-950 border-neutral-800 text-white focus:border-orange-500'
               : 'bg-slate-100 border-slate-300 text-slate-900 focus:border-orange-500'
           }`}
         />
 
+        {/* Ask button */}
         <button
           onClick={() => handleSend()}
-          className="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-md shadow-orange-500/20"
+          className="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition-all flex-shrink-0 flex items-center gap-1.5 shadow-md shadow-orange-500/20"
         >
           <Send size={14} />
-          <span>Ask AI</span>
-        </button>
-
-        {/* PAUSE / RESUME SPEECH BUTTON RIGHT NEXT TO ASK AI */}
-        <button
-          onClick={togglePauseSpeech}
-          disabled={!isSpeaking}
-          className={`px-4 py-2.5 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${
-            !isSpeaking
-              ? 'opacity-50 cursor-not-allowed bg-neutral-800 text-neutral-500 border-neutral-700'
-              : isPaused
-              ? 'bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-600 shadow-md'
-              : 'bg-amber-500 hover:bg-amber-600 text-white border-amber-600 shadow-md'
-          }`}
-          title={isPaused ? "Resume Female Voice" : "Pause Female Voice"}
-        >
-          {isPaused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
-          <span>{isPaused ? 'Resume' : 'Pause'}</span>
+          <span>Ask</span>
         </button>
       </div>
     </div>
