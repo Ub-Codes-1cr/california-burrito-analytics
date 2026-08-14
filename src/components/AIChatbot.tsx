@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { Bot, Send, Sparkles, User, RefreshCw, ChevronRight, Mic, MicOff, Volume2, VolumeX, Square } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Bot, Send, Sparkles, User, RefreshCw, ChevronRight, Mic, MicOff, Volume2, VolumeX, Square, Pause, Play } from 'lucide-react';
 
 interface AIChatbotProps {
   summary: any;
@@ -22,6 +22,19 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({
 }) => {
   const isDark = theme === 'dark';
 
+  // Guard all async state updates against unmounted component
+  const isMounted = useRef(true);
+  useEffect(() => {
+    isMounted.current = true;
+    return () => {
+      isMounted.current = false;
+      // Cancel any ongoing speech on unmount
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
@@ -37,6 +50,7 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({
   // Text-to-Speech (Omni Female Voice Output) State
   const [ttsEnabled, setTtsEnabled] = useState(true);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
 
   const formatINR = (val: number) =>
     new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(val);
@@ -48,11 +62,27 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({
     "What is our Average Order Value (AOV)?"
   ];
 
+  // Pause / Resume Speech function
+  const togglePauseSpeech = () => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      if (window.speechSynthesis.speaking) {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+          setIsPaused(false);
+        } else {
+          window.speechSynthesis.pause();
+          setIsPaused(true);
+        }
+      }
+    }
+  };
+
   // Stop speaking function
   const stopSpeech = () => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       setIsSpeaking(false);
+      setIsPaused(false);
     }
   };
 
@@ -62,13 +92,13 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({
     
     try {
       window.speechSynthesis.cancel();
+      setIsPaused(false);
       
       const cleanText = text.replace(/\*\*/g, '').replace(/#/g, '').replace(/[-•]/g, '');
       const utterance = new SpeechSynthesisUtterance(cleanText);
       utterance.rate = 1.0;
       utterance.pitch = 1.1; // Slightly higher pitch for natural female tone
 
-      // Select female voice if available
       const voices = window.speechSynthesis.getVoices();
       const femaleVoice = voices.find(
         (v) =>
@@ -83,9 +113,15 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({
         utterance.voice = femaleVoice;
       }
 
-      utterance.onstart = () => setIsSpeaking(true);
-      utterance.onend = () => setIsSpeaking(false);
-      utterance.onerror = () => setIsSpeaking(false);
+      utterance.onstart = () => {
+        if (isMounted.current) { setIsSpeaking(true); setIsPaused(false); }
+      };
+      utterance.onend = () => {
+        if (isMounted.current) { setIsSpeaking(false); setIsPaused(false); }
+      };
+      utterance.onerror = () => {
+        if (isMounted.current) { setIsSpeaking(false); setIsPaused(false); }
+      };
 
       window.speechSynthesis.speak(utterance);
     } catch (e) {
@@ -138,6 +174,7 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({
     setIsTyping(true);
 
     setTimeout(() => {
+      if (!isMounted.current) return;
       let botResponse = "I've analyzed the 300,000 record dataset. ";
       const q = query.toLowerCase();
 
@@ -165,7 +202,7 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({
   };
 
   return (
-    <div className={`p-6 rounded-2xl border transition-all duration-300 ${
+    <div id="burritogpt-section" className={`p-6 rounded-2xl border transition-all duration-300 scroll-mt-24 ${
       isDark
         ? 'bg-neutral-900/90 border-neutral-800 text-white shadow-xl'
         : 'bg-white/90 border-slate-200 text-slate-900 shadow-md'
@@ -193,11 +230,11 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({
           {isSpeaking && (
             <button
               onClick={stopSpeech}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition-all shadow-md animate-pulse"
+              className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition-all shadow-md"
               title="Stop Audio Speech"
             >
               <Square size={13} fill="currentColor" />
-              <span>Stop Voice</span>
+              <span>Stop</span>
             </button>
           )}
 
@@ -214,8 +251,8 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({
             }`}
             title={ttsEnabled ? 'Mute Voice Output' : 'Enable Voice Output'}
           >
-            {ttsEnabled ? <Volume2 size={14} className={isSpeaking ? 'animate-bounce text-emerald-400' : ''} /> : <VolumeX size={14} />}
-            <span>{ttsEnabled ? 'Female Voice On' : 'Voice Off'}</span>
+            {ttsEnabled ? <Volume2 size={14} className={isSpeaking && !isPaused ? 'animate-bounce text-emerald-400' : ''} /> : <VolumeX size={14} />}
+            <span>{ttsEnabled ? 'Voice On' : 'Voice Off'}</span>
           </button>
         </div>
       </div>
@@ -274,8 +311,8 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({
         )}
       </div>
 
-      {/* Input controls with Voice Dictation */}
-      <div className="flex gap-2">
+      {/* Input controls with Mic, Ask AI, and PAUSE/RESUME Button */}
+      <div className="flex gap-2 items-center">
         <button
           onClick={startVoiceInput}
           className={`p-2.5 rounded-xl border transition-all flex items-center justify-center ${
@@ -309,6 +346,23 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({
         >
           <Send size={14} />
           <span>Ask AI</span>
+        </button>
+
+        {/* PAUSE / RESUME SPEECH BUTTON RIGHT NEXT TO ASK AI */}
+        <button
+          onClick={togglePauseSpeech}
+          disabled={!isSpeaking}
+          className={`px-4 py-2.5 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${
+            !isSpeaking
+              ? 'opacity-50 cursor-not-allowed bg-neutral-800 text-neutral-500 border-neutral-700'
+              : isPaused
+              ? 'bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-600 shadow-md'
+              : 'bg-amber-500 hover:bg-amber-600 text-white border-amber-600 shadow-md'
+          }`}
+          title={isPaused ? "Resume Female Voice" : "Pause Female Voice"}
+        >
+          {isPaused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
+          <span>{isPaused ? 'Resume' : 'Pause'}</span>
         </button>
       </div>
     </div>

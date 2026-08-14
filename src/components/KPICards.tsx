@@ -1,5 +1,5 @@
 import React from 'react';
-import { DollarSign, ShoppingBag, TrendingUp, Layers, Store, Award, Clock, DollarSign as CashIcon } from 'lucide-react';
+import { DollarSign, ShoppingBag, TrendingUp, Layers, Store, Clock } from 'lucide-react';
 
 interface KPICardsProps {
   summary: {
@@ -88,18 +88,18 @@ export const KPICards: React.FC<KPICardsProps> = ({ summary, topOutlet, topCateg
         return (
           <div
             key={i}
-            className={`p-5 rounded-2xl border ${cardBg} backdrop-blur-xl flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] hover:shadow-xl`}
+            className={`p-4 rounded-2xl border ${cardBg} backdrop-blur-xl flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] hover:shadow-xl`}
           >
             <div className="flex items-center justify-between mb-3">
-              <span className={`text-[11px] font-bold uppercase tracking-wider ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
+              <span className={`text-xs font-bold uppercase tracking-wider ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
                 {c.title}
               </span>
-              <div className={`p-2.5 rounded-xl border ${styleClass}`}>
+              <div className={`p-2 rounded-xl border ${styleClass}`}>
                 <Icon size={18} />
               </div>
             </div>
             <div>
-              <div className="text-xl md:text-2xl font-black tracking-tight">{c.value}</div>
+              <div className="text-xl sm:text-2xl font-extrabold tracking-tight truncate">{c.value}</div>
               <div className={`text-xs mt-1 truncate ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
                 {c.subtext}
               </div>
