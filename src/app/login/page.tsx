@@ -2,8 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
-import { Bot, Flame, BarChart3, Mic, Zap, Store, Lock, User, Eye, EyeOff, Sparkles, TrendingUp, Database, ArrowRight } from 'lucide-react';
+import { Bot, Flame, BarChart3, Mic, Zap, Store, Lock, User, Eye, EyeOff, Sparkles, TrendingUp, Database, ArrowRight, Sun, Moon } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -11,14 +10,16 @@ export default function LoginPage() {
   const [password, setPassword] = useState('CB@Analytics2025');
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [theme] = useState<'dark'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light'); // LIGHT MODE DEFAULT
+
+  const isDark = theme === 'dark';
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Store "logged in" user in sessionStorage
     const displayName = username.split('@')[0] || username || 'analyst';
     sessionStorage.setItem('cb_user', displayName);
+    sessionStorage.setItem('cb_theme', theme);
     setTimeout(() => {
       router.push('/dashboard');
     }, 800);
@@ -34,195 +35,278 @@ export default function LoginPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-neutral-950 text-white flex overflow-hidden">
+    <div className={`min-h-screen flex flex-col transition-colors duration-300 ${isDark ? 'bg-neutral-950 text-white' : 'bg-slate-50 text-slate-900'}`}>
 
-      {/* LEFT PANEL — Branding & Features */}
-      <div className="hidden lg:flex flex-col justify-between w-[55%] relative overflow-hidden p-12">
-        {/* Animated gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-orange-600/20 via-neutral-950 to-amber-900/20" />
-        <div className="absolute top-0 left-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl -translate-x-32 -translate-y-32" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl translate-x-32 translate-y-32" />
-
-        {/* Decorative grid */}
-        <div className="absolute inset-0 opacity-[0.03]"
-          style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '40px 40px' }}
-        />
-
-        <div className="relative z-10">
-          {/* Logo + Brand */}
-          <div className="flex items-center gap-4 mb-16">
-            <div className="w-16 h-16 rounded-2xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center overflow-hidden">
-              <img src="/logo_transparent.png" alt="CB Logo" className="w-12 h-12 object-contain" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-black tracking-tight">California Burrito</h1>
-              <p className="text-orange-400 text-sm font-bold">C*B Analytics Engine</p>
-            </div>
-          </div>
-
-          {/* Hero heading */}
-          <div className="mb-12">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-500/20 text-orange-400 border border-orange-500/30 flex items-center gap-1.5">
-                <Flame size={12} /> Software Developer Intern Assessment
-              </span>
-            </div>
-            <h2 className="text-5xl font-black tracking-tight leading-tight mb-4">
-              Executive
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-400">
-                Analytics
-              </span>
-              Dashboard
-            </h2>
-            <p className="text-neutral-400 text-lg leading-relaxed max-w-lg">
-              Powered by 300,000 real sales transactions across 6 Bangalore outlets.
-              Built with Next.js 16, SQLite, Recharts & BurritoGPT Voice AI.
-            </p>
-          </div>
-
-          {/* Feature grid */}
-          <div className="grid grid-cols-2 gap-3">
-            {features.map((f, i) => {
-              const Icon = f.icon;
-              return (
-                <div key={i} className="flex items-start gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/8 transition-colors">
-                  <div className="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center flex-shrink-0">
-                    <Icon size={16} />
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-white">{f.label}</p>
-                    <p className="text-xs text-neutral-500">{f.desc}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Bottom stats bar */}
-        <div className="relative z-10 flex items-center gap-6 pt-8 border-t border-white/10">
-          {[
-            { val: '3L+', label: 'Records' },
-            { val: '6', label: 'Outlets' },
-            { val: '14', label: 'Charts' },
-            { val: '₹6.95Cr', label: 'Revenue' },
-          ].map((s, i) => (
-            <div key={i}>
-              <p className="text-xl font-black text-orange-400">{s.val}</p>
-              <p className="text-xs text-neutral-500">{s.label}</p>
-            </div>
+      {/* ── RUNNING MARQUEE TICKER ── */}
+      <div className="w-full bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold py-1.5 overflow-hidden flex-shrink-0">
+        <div className="flex animate-marquee whitespace-nowrap">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <span key={i} className="mx-8">
+              🌟 For a mind-blowing experience, open this website on your mobile!
+              &nbsp;·&nbsp;
+              🔥 California Burrito Analytics — 300,000 Records, 14 Live Charts, BurritoGPT AI
+              &nbsp;·&nbsp;
+              📱 Try it now on mobile for the best experience!
+            </span>
           ))}
         </div>
       </div>
 
-      {/* RIGHT PANEL — Login Form */}
-      <div className="flex-1 flex flex-col items-center justify-center p-6 sm:p-12 relative">
-        {/* Mobile-only logo */}
-        <div className="lg:hidden flex items-center gap-3 mb-10">
-          <div className="w-12 h-12 rounded-xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center overflow-hidden">
-            <img src="/logo_transparent.png" alt="CB Logo" className="w-9 h-9 object-contain" />
+      {/* ── MINI NAV ── */}
+      <div className={`flex items-center justify-between px-6 py-3 border-b ${isDark ? 'border-neutral-800 bg-neutral-900/80' : 'border-slate-200 bg-white/80'} backdrop-blur-xl`}>
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9">
+            <img src="/logo_transparent.png" alt="CB Logo" className="w-full h-full object-contain" />
           </div>
           <div>
-            <p className="font-black text-lg">California Burrito</p>
-            <p className="text-orange-400 text-xs font-bold flex items-center gap-1">
-              <Flame size={10} /> C*B Analytics Engine
+            <p className="text-sm font-black">California Burrito</p>
+            <p className="text-[10px] text-orange-500 font-bold flex items-center gap-1">
+              <Flame size={9} /> C*B Analytics Engine
             </p>
           </div>
         </div>
+        <button
+          onClick={() => setTheme(isDark ? 'light' : 'dark')}
+          className={`p-2 rounded-xl border text-xs font-bold transition-all ${
+            isDark
+              ? 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border-amber-500/30'
+              : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border-indigo-200'
+          }`}
+        >
+          {isDark ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+      </div>
 
-        <div className="w-full max-w-md">
-          {/* Card */}
-          <div className="bg-neutral-900/90 backdrop-blur-xl border border-neutral-800 rounded-3xl p-8 sm:p-10 shadow-2xl">
-            {/* Header */}
-            <div className="mb-8">
-              <div className="flex items-center gap-2 mb-3">
-                <div className="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center">
-                  <Lock size={16} />
-                </div>
-                <span className="text-xs font-bold text-orange-400 uppercase tracking-wider">Secure Access</span>
+      {/* ── MAIN CONTENT ── */}
+      <main className="flex flex-1 overflow-hidden">
+
+        {/* LEFT PANEL — Branding & Features */}
+        <div className={`hidden lg:flex flex-col justify-between w-[55%] relative overflow-hidden p-12 ${
+          isDark ? '' : 'bg-gradient-to-br from-orange-50 via-white to-amber-50'
+        }`}>
+          {/* Animated accent blobs */}
+          {isDark ? (
+            <>
+              <div className="absolute inset-0 bg-gradient-to-br from-orange-600/20 via-neutral-950 to-amber-900/20" />
+              <div className="absolute top-0 left-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl -translate-x-32 -translate-y-32" />
+              <div className="absolute bottom-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl translate-x-32 translate-y-32" />
+              <div className="absolute inset-0 opacity-[0.03]"
+                style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '40px 40px' }}
+              />
+            </>
+          ) : (
+            <>
+              <div className="absolute top-0 left-0 w-96 h-96 bg-orange-500/15 rounded-full blur-3xl -translate-x-32 -translate-y-32" />
+              <div className="absolute bottom-0 right-0 w-96 h-96 bg-amber-400/15 rounded-full blur-3xl translate-x-32 translate-y-32" />
+              <div className="absolute inset-0 opacity-[0.04]"
+                style={{ backgroundImage: 'linear-gradient(#f97316 1px, transparent 1px), linear-gradient(90deg, #f97316 1px, transparent 1px)', backgroundSize: '40px 40px' }}
+              />
+            </>
+          )}
+
+          <div className="relative z-10">
+            {/* CB Logo + Hero */}
+            <div className="flex items-center gap-5 mb-12">
+              <div className={`w-24 h-24 rounded-3xl flex items-center justify-center overflow-hidden border-2 shadow-2xl ${
+                isDark ? 'bg-neutral-800/60 border-orange-500/30 shadow-orange-500/20' : 'bg-white border-orange-200 shadow-orange-200/60'
+              }`}>
+                <img src="/logo_transparent.png" alt="California Burrito Logo" className="w-20 h-20 object-contain" />
               </div>
-              <h3 className="text-2xl font-black mb-1">Welcome back</h3>
-              <p className="text-neutral-400 text-sm">Sign in to access the analytics dashboard</p>
+              <div>
+                <h1 className="text-3xl font-black tracking-tight">California Burrito</h1>
+                <p className="text-orange-500 font-bold text-sm flex items-center gap-1 mt-1">
+                  <Flame size={13} /> C*B Analytics Engine
+                </p>
+              </div>
             </div>
 
-            {/* Login Form */}
-            <form onSubmit={handleLogin} className="space-y-5">
-              {/* Username */}
-              <div>
-                <label className="block text-xs font-bold text-neutral-400 mb-2 uppercase tracking-wider">Username / Email</label>
-                <div className="relative">
-                  <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500">
-                    <User size={16} />
-                  </div>
-                  <input
-                    type="text"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 bg-neutral-800/60 border border-neutral-700 rounded-xl text-sm font-medium text-white placeholder-neutral-500 focus:outline-none focus:border-orange-500 transition-all"
-                    placeholder="analyst@californiaburrito.in"
-                  />
-                </div>
-              </div>
+            {/* Badge */}
+            <div className="flex items-center gap-2 mb-5">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-orange-500/20 text-orange-500 border border-orange-500/30 flex items-center gap-1.5">
+                <Sparkles size={11} /> Software Developer Intern Assessment
+              </span>
+            </div>
 
-              {/* Password */}
-              <div>
-                <label className="block text-xs font-bold text-neutral-400 mb-2 uppercase tracking-wider">Password</label>
-                <div className="relative">
-                  <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500">
+            {/* Hero heading */}
+            <h2 className={`text-5xl font-black tracking-tight leading-tight mb-4 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              Executive
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-500">
+                Analytics
+              </span>
+              Dashboard
+            </h2>
+            <p className={`text-lg leading-relaxed max-w-lg mb-10 ${isDark ? 'text-neutral-400' : 'text-slate-600'}`}>
+              Powered by 300,000 real sales transactions across 6 Bangalore outlets.
+              Built with Next.js 16, SQLite, Recharts & BurritoGPT Voice AI.
+            </p>
+
+            {/* Feature grid */}
+            <div className="grid grid-cols-2 gap-3">
+              {features.map((f, i) => {
+                const Icon = f.icon;
+                return (
+                  <div key={i} className={`flex items-start gap-3 p-3.5 rounded-xl border transition-colors ${
+                    isDark
+                      ? 'bg-white/5 border-white/10 hover:bg-white/8'
+                      : 'bg-white/70 border-orange-100 hover:bg-white shadow-sm'
+                  }`}>
+                    <div className="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-500 flex items-center justify-center flex-shrink-0">
+                      <Icon size={16} />
+                    </div>
+                    <div>
+                      <p className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-800'}`}>{f.label}</p>
+                      <p className={`text-xs ${isDark ? 'text-neutral-500' : 'text-slate-500'}`}>{f.desc}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Bottom stats */}
+          <div className={`relative z-10 flex items-center gap-8 pt-8 border-t ${isDark ? 'border-white/10' : 'border-orange-200/60'}`}>
+            {[
+              { val: '3L+', label: 'Records' },
+              { val: '6', label: 'Outlets' },
+              { val: '14', label: 'Charts' },
+              { val: '₹6.95Cr', label: 'Revenue' },
+            ].map((s, i) => (
+              <div key={i}>
+                <p className="text-2xl font-black text-orange-500">{s.val}</p>
+                <p className={`text-xs ${isDark ? 'text-neutral-500' : 'text-slate-500'}`}>{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* RIGHT PANEL — Login Form */}
+        <div className="flex-1 flex flex-col items-center justify-center p-6 sm:p-12">
+
+          {/* Mobile logo */}
+          <div className="lg:hidden flex items-center gap-3 mb-10">
+            <div className={`w-14 h-14 rounded-2xl flex items-center justify-center overflow-hidden border-2 ${
+              isDark ? 'bg-neutral-800 border-orange-500/30' : 'bg-white border-orange-200 shadow-md'
+            }`}>
+              <img src="/logo_transparent.png" alt="CB Logo" className="w-11 h-11 object-contain" />
+            </div>
+            <div>
+              <p className="font-black text-lg">California Burrito</p>
+              <p className="text-orange-500 text-xs font-bold flex items-center gap-1">
+                <Flame size={10} /> C*B Analytics Engine
+              </p>
+            </div>
+          </div>
+
+          <div className="w-full max-w-md">
+            <div className={`backdrop-blur-xl border rounded-3xl p-8 sm:p-10 shadow-2xl ${
+              isDark
+                ? 'bg-neutral-900/90 border-neutral-800 shadow-black/40'
+                : 'bg-white border-slate-200 shadow-slate-200/60'
+            }`}>
+              {/* Header */}
+              <div className="mb-8">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-500 flex items-center justify-center">
                     <Lock size={16} />
                   </div>
-                  <input
-                    type={showPass ? 'text' : 'password'}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-11 py-3 bg-neutral-800/60 border border-neutral-700 rounded-xl text-sm font-medium text-white placeholder-neutral-500 focus:outline-none focus:border-orange-500 transition-all"
-                    placeholder="••••••••"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPass(!showPass)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-neutral-300 transition-colors"
-                  >
-                    {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
-                  </button>
+                  <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Secure Access</span>
                 </div>
-              </div>
-
-              {/* Info tip */}
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-orange-500/10 border border-orange-500/20">
-                <Sparkles size={14} className="text-orange-400 flex-shrink-0 mt-0.5" />
-                <p className="text-xs text-orange-300 leading-relaxed">
-                  Credentials are pre-filled for demo. You can type anything or just press the button below.
+                <h3 className="text-2xl font-black mb-1">Welcome back 👋</h3>
+                <p className={`text-sm ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
+                  Sign in to access the analytics dashboard
                 </p>
               </div>
 
-              {/* Submit */}
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-black text-sm tracking-wide hover:from-orange-600 hover:to-amber-600 transition-all duration-200 flex items-center justify-center gap-2 shadow-xl shadow-orange-500/25 hover:scale-[1.02] disabled:opacity-70 disabled:cursor-wait"
-              >
-                {loading ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    <span>Loading Dashboard…</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Just press me</span>
-                    <ArrowRight size={16} />
-                  </>
-                )}
-              </button>
-            </form>
+              {/* Form */}
+              <form onSubmit={handleLogin} className="space-y-5">
+                {/* Username */}
+                <div>
+                  <label className={`block text-xs font-bold mb-2 uppercase tracking-wider ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
+                    Username / Email
+                  </label>
+                  <div className="relative">
+                    <div className={`absolute left-3.5 top-1/2 -translate-y-1/2 ${isDark ? 'text-neutral-500' : 'text-slate-400'}`}>
+                      <User size={16} />
+                    </div>
+                    <input
+                      type="text"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      className={`w-full pl-10 pr-4 py-3 border rounded-xl text-sm font-medium focus:outline-none focus:border-orange-500 transition-all ${
+                        isDark
+                          ? 'bg-neutral-800/60 border-neutral-700 text-white placeholder-neutral-500'
+                          : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400'
+                      }`}
+                      placeholder="analyst@californiaburrito.in"
+                    />
+                  </div>
+                </div>
 
-            {/* Footer note */}
-            <p className="text-center text-xs text-neutral-600 mt-6">
-              California Burrito · Software Developer Intern Assessment 2025
-            </p>
+                {/* Password */}
+                <div>
+                  <label className={`block text-xs font-bold mb-2 uppercase tracking-wider ${isDark ? 'text-neutral-400' : 'text-slate-500'}`}>
+                    Password
+                  </label>
+                  <div className="relative">
+                    <div className={`absolute left-3.5 top-1/2 -translate-y-1/2 ${isDark ? 'text-neutral-500' : 'text-slate-400'}`}>
+                      <Lock size={16} />
+                    </div>
+                    <input
+                      type={showPass ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className={`w-full pl-10 pr-11 py-3 border rounded-xl text-sm font-medium focus:outline-none focus:border-orange-500 transition-all ${
+                        isDark
+                          ? 'bg-neutral-800/60 border-neutral-700 text-white placeholder-neutral-500'
+                          : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400'
+                      }`}
+                      placeholder="••••••••"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPass(!showPass)}
+                      className={`absolute right-3.5 top-1/2 -translate-y-1/2 transition-colors ${isDark ? 'text-neutral-500 hover:text-neutral-300' : 'text-slate-400 hover:text-slate-600'}`}
+                    >
+                      {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Demo tip */}
+                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-orange-500/10 border border-orange-500/20">
+                  <Sparkles size={14} className="text-orange-500 flex-shrink-0 mt-0.5" />
+                  <p className="text-xs text-orange-600 leading-relaxed">
+                    Credentials are pre-filled for demo. Type anything or just press the button!
+                  </p>
+                </div>
+
+                {/* Submit */}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-black text-sm tracking-wide hover:from-orange-600 hover:to-amber-600 transition-all duration-200 flex items-center justify-center gap-2 shadow-xl shadow-orange-500/25 hover:scale-[1.02] disabled:opacity-70 disabled:cursor-wait"
+                >
+                  {loading ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <span>Loading Dashboard…</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Just press me</span>
+                      <ArrowRight size={16} />
+                    </>
+                  )}
+                </button>
+              </form>
+
+              <p className={`text-center text-xs mt-6 ${isDark ? 'text-neutral-600' : 'text-slate-400'}`}>
+                California Burrito · Software Developer Intern Assessment 2025
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }
