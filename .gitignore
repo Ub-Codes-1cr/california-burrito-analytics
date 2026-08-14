@@ -19,3 +19,5 @@ data.xlsx
 Thumbs.db
 .vscode/
 .idea/
+
+.vercel

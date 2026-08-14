@@ -5,8 +5,8 @@ An executive-level, web-based analytics dashboard built for **California Burrito
 ---
 
 ## 🚀 Live Demo & Repository
-- **Live URL**: [Deployed Dashboard](https://california-burrito-analytics.vercel.app) *(Deploy via Vercel / Render / Netlify)*
-- **GitHub Repository**: [GitHub Repo Link](https://github.com/your-username/california-burrito-assessment)
+- **Live Production URL**: [https://california-burrito-analytics.vercel.app](https://california-burrito-analytics.vercel.app)
+- **Public GitHub Repository**: [https://github.com/Ub-Codes-1cr/california-burrito-analytics](https://github.com/Ub-Codes-1cr/california-burrito-analytics)
 
 ---
 
