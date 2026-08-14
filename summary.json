@@ -1,0 +1,2109 @@
+{
+  "summary": {
+    "total_records": 300000,
+    "total_orders": 110478,
+    "total_revenue": 69480952.0,
+    "avg_order_value": 628.9121091982114,
+    "total_items_sold": 434448,
+    "date_min": "2025-06-17",
+    "date_max": "2026-06-16"
+  },
+  "outlets": [
+    "HSR Layout",
+    "Koramangala",
+    "Indiranagar",
+    "JP Nagar",
+    "MG Road",
+    "Whitefield"
+  ],
+  "groups": [
+    "Combos",
+    "Drinks",
+    "Burgers",
+    "Sides",
+    "Wraps",
+    "Desserts",
+    "Extras"
+  ],
+  "order_types": [
+    "Dine-In",
+    "Takeaway",
+    "Delivery"
+  ],
+  "settlements": [
+    "Cash/Card/Coupon",
+    "SwiggyPay",
+    "ZomatoPay",
+    "Dineout"
+  ],
+  "outlet_perf": [
+    {
+      "Outlet_Name": "HSR Layout",
+      "revenue": 12500980,
+      "orders": 19834,
+      "quantity": 78080
+    },
+    {
+      "Outlet_Name": "Indiranagar",
+      "revenue": 15184553,
+      "orders": 24130,
+      "quantity": 95051
+    },
+    {
+      "Outlet_Name": "JP Nagar",
+      "revenue": 8279539,
+      "orders": 13256,
+      "quantity": 51946
+    },
+    {
+      "Outlet_Name": "Koramangala",
+      "revenue": 16694474,
+      "orders": 26619,
+      "quantity": 104311
+    },
+    {
+      "Outlet_Name": "MG Road",
+      "revenue": 7042747,
+      "orders": 11162,
+      "quantity": 44093
+    },
+    {
+      "Outlet_Name": "Whitefield",
+      "revenue": 9778659,
+      "orders": 15477,
+      "quantity": 60967
+    }
+  ],
+  "group_perf": [
+    {
+      "Group": "Burgers",
+      "revenue": 26907950,
+      "quantity": 146320
+    },
+    {
+      "Group": "Combos",
+      "revenue": 20436831,
+      "quantity": 60509
+    },
+    {
+      "Group": "Desserts",
+      "revenue": 2251871,
+      "quantity": 22219
+    },
+    {
+      "Group": "Drinks",
+      "revenue": 5982864,
+      "quantity": 69745
+    },
+    {
+      "Group": "Extras",
+      "revenue": 628720,
+      "quantity": 30651
+    },
+    {
+      "Group": "Sides",
+      "revenue": 9030817,
+      "quantity": 78353
+    },
+    {
+      "Group": "Wraps",
+      "revenue": 4241899,
+      "quantity": 26651
+    }
+  ],
+  "top_items": [
+    {
+      "Item": "Family Feast Combo",
+      "Group": "Combos",
+      "revenue": 7345537,
+      "quantity": 12263
+    },
+    {
+      "Item": "Double Burger Combo",
+      "Group": "Combos",
+      "revenue": 3911152,
+      "quantity": 11888
+    },
+    {
+      "Item": "Double Chicken Burger",
+      "Group": "Burgers",
+      "revenue": 3620460,
+      "quantity": 14540
+    },
+    {
+      "Item": "Chicken Combo Meal",
+      "Group": "Combos",
+      "revenue": 3414960,
+      "quantity": 12240
+    },
+    {
+      "Item": "Smoky BBQ Burger",
+      "Group": "Burgers",
+      "revenue": 3201999,
+      "quantity": 14621
+    },
+    {
+      "Item": "Cheese Blast Burger",
+      "Group": "Burgers",
+      "revenue": 3069792,
+      "quantity": 14688
+    },
+    {
+      "Item": "Burger + Fries + Coke Combo",
+      "Group": "Combos",
+      "revenue": 3014892,
+      "quantity": 12108
+    },
+    {
+      "Item": "Fish Fillet Burger",
+      "Group": "Burgers",
+      "revenue": 2937041,
+      "quantity": 14759
+    },
+    {
+      "Item": "Mushroom Swiss Burger",
+      "Group": "Burgers",
+      "revenue": 2902216,
+      "quantity": 14584
+    },
+    {
+      "Item": "Spicy Zinger Burger",
+      "Group": "Burgers",
+      "revenue": 2769606,
+      "quantity": 14654
+    }
+  ],
+  "order_type_perf": [
+    {
+      "Order_Type": "Delivery",
+      "revenue": 24127981,
+      "orders": 38555
+    },
+    {
+      "Order_Type": "Dine-In",
+      "revenue": 31386230,
+      "orders": 49784
+    },
+    {
+      "Order_Type": "Takeaway",
+      "revenue": 13966741,
+      "orders": 22139
+    }
+  ],
+  "settlement_perf": [
+    {
+      "Settlement": "Cash/Card/Coupon",
+      "revenue": 44033722,
+      "orders": 69948
+    },
+    {
+      "Settlement": "Dineout",
+      "revenue": 3661981,
+      "orders": 5803
+    },
+    {
+      "Settlement": "SwiggyPay",
+      "revenue": 10881397,
+      "orders": 17262
+    },
+    {
+      "Settlement": "ZomatoPay",
+      "revenue": 10903852,
+      "orders": 17465
+    }
+  ],
+  "daily_trends": [
+    {
+      "Date": "2025-06-17",
+      "revenue": 178601,
+      "orders": 300
+    },
+    {
+      "Date": "2025-06-18",
+      "revenue": 180376,
+      "orders": 283
+    },
+    {
+      "Date": "2025-06-19",
+      "revenue": 209415,
+      "orders": 316
+    },
+    {
+      "Date": "2025-06-20",
+      "revenue": 182859,
+      "orders": 310
+    },
+    {
+      "Date": "2025-06-21",
+      "revenue": 188032,
+      "orders": 295
+    },
+    {
+      "Date": "2025-06-22",
+      "revenue": 198453,
+      "orders": 297
+    },
+    {
+      "Date": "2025-06-23",
+      "revenue": 187050,
+      "orders": 313
+    },
+    {
+      "Date": "2025-06-24",
+      "revenue": 208441,
+      "orders": 301
+    },
+    {
+      "Date": "2025-06-25",
+      "revenue": 187289,
+      "orders": 297
+    },
+    {
+      "Date": "2025-06-26",
+      "revenue": 206431,
+      "orders": 340
+    },
+    {
+      "Date": "2025-06-27",
+      "revenue": 171376,
+      "orders": 298
+    },
+    {
+      "Date": "2025-06-28",
+      "revenue": 191406,
+      "orders": 292
+    },
+    {
+      "Date": "2025-06-29",
+      "revenue": 182201,
+      "orders": 314
+    },
+    {
+      "Date": "2025-06-30",
+      "revenue": 190730,
+      "orders": 321
+    },
+    {
+      "Date": "2025-07-01",
+      "revenue": 167883,
+      "orders": 293
+    },
+    {
+      "Date": "2025-07-02",
+      "revenue": 192215,
+      "orders": 305
+    },
+    {
+      "Date": "2025-07-03",
+      "revenue": 197585,
+      "orders": 318
+    },
+    {
+      "Date": "2025-07-04",
+      "revenue": 187612,
+      "orders": 301
+    },
+    {
+      "Date": "2025-07-05",
+      "revenue": 177832,
+      "orders": 288
+    },
+    {
+      "Date": "2025-07-06",
+      "revenue": 187377,
+      "orders": 289
+    },
+    {
+      "Date": "2025-07-07",
+      "revenue": 199447,
+      "orders": 308
+    },
+    {
+      "Date": "2025-07-08",
+      "revenue": 188621,
+      "orders": 299
+    },
+    {
+      "Date": "2025-07-09",
+      "revenue": 196002,
+      "orders": 304
+    },
+    {
+      "Date": "2025-07-10",
+      "revenue": 205526,
+      "orders": 317
+    },
+    {
+      "Date": "2025-07-11",
+      "revenue": 185610,
+      "orders": 297
+    },
+    {
+      "Date": "2025-07-12",
+      "revenue": 167023,
+      "orders": 261
+    },
+    {
+      "Date": "2025-07-13",
+      "revenue": 209630,
+      "orders": 308
+    },
+    {
+      "Date": "2025-07-14",
+      "revenue": 170484,
+      "orders": 264
+    },
+    {
+      "Date": "2025-07-15",
+      "revenue": 189505,
+      "orders": 294
+    },
+    {
+      "Date": "2025-07-16",
+      "revenue": 160801,
+      "orders": 255
+    },
+    {
+      "Date": "2025-07-17",
+      "revenue": 173398,
+      "orders": 293
+    },
+    {
+      "Date": "2025-07-18",
+      "revenue": 224245,
+      "orders": 333
+    },
+    {
+      "Date": "2025-07-19",
+      "revenue": 193128,
+      "orders": 313
+    },
+    {
+      "Date": "2025-07-20",
+      "revenue": 208076,
+      "orders": 336
+    },
+    {
+      "Date": "2025-07-21",
+      "revenue": 220706,
+      "orders": 340
+    },
+    {
+      "Date": "2025-07-22",
+      "revenue": 189060,
+      "orders": 297
+    },
+    {
+      "Date": "2025-07-23",
+      "revenue": 175214,
+      "orders": 290
+    },
+    {
+      "Date": "2025-07-24",
+      "revenue": 173043,
+      "orders": 280
+    },
+    {
+      "Date": "2025-07-25",
+      "revenue": 206307,
+      "orders": 318
+    },
+    {
+      "Date": "2025-07-26",
+      "revenue": 167393,
+      "orders": 290
+    },
+    {
+      "Date": "2025-07-27",
+      "revenue": 193576,
+      "orders": 322
+    },
+    {
+      "Date": "2025-07-28",
+      "revenue": 170523,
+      "orders": 269
+    },
+    {
+      "Date": "2025-07-29",
+      "revenue": 198773,
+      "orders": 306
+    },
+    {
+      "Date": "2025-07-30",
+      "revenue": 189657,
+      "orders": 304
+    },
+    {
+      "Date": "2025-07-31",
+      "revenue": 205607,
+      "orders": 335
+    },
+    {
+      "Date": "2025-08-01",
+      "revenue": 190848,
+      "orders": 324
+    },
+    {
+      "Date": "2025-08-02",
+      "revenue": 188100,
+      "orders": 295
+    },
+    {
+      "Date": "2025-08-03",
+      "revenue": 185169,
+      "orders": 291
+    },
+    {
+      "Date": "2025-08-04",
+      "revenue": 169936,
+      "orders": 281
+    },
+    {
+      "Date": "2025-08-05",
+      "revenue": 178124,
+      "orders": 276
+    },
+    {
+      "Date": "2025-08-06",
+      "revenue": 197890,
+      "orders": 300
+    },
+    {
+      "Date": "2025-08-07",
+      "revenue": 210163,
+      "orders": 341
+    },
+    {
+      "Date": "2025-08-08",
+      "revenue": 185641,
+      "orders": 300
+    },
+    {
+      "Date": "2025-08-09",
+      "revenue": 198706,
+      "orders": 313
+    },
+    {
+      "Date": "2025-08-10",
+      "revenue": 179649,
+      "orders": 289
+    },
+    {
+      "Date": "2025-08-11",
+      "revenue": 199278,
+      "orders": 313
+    },
+    {
+      "Date": "2025-08-12",
+      "revenue": 185815,
+      "orders": 296
+    },
+    {
+      "Date": "2025-08-13",
+      "revenue": 177115,
+      "orders": 288
+    },
+    {
+      "Date": "2025-08-14",
+      "revenue": 206739,
+      "orders": 328
+    },
+    {
+      "Date": "2025-08-15",
+      "revenue": 187414,
+      "orders": 288
+    },
+    {
+      "Date": "2025-08-16",
+      "revenue": 189706,
+      "orders": 307
+    },
+    {
+      "Date": "2025-08-17",
+      "revenue": 192522,
+      "orders": 297
+    },
+    {
+      "Date": "2025-08-18",
+      "revenue": 185907,
+      "orders": 323
+    },
+    {
+      "Date": "2025-08-19",
+      "revenue": 177552,
+      "orders": 300
+    },
+    {
+      "Date": "2025-08-20",
+      "revenue": 199125,
+      "orders": 294
+    },
+    {
+      "Date": "2025-08-21",
+      "revenue": 175395,
+      "orders": 266
+    },
+    {
+      "Date": "2025-08-22",
+      "revenue": 186698,
+      "orders": 308
+    },
+    {
+      "Date": "2025-08-23",
+      "revenue": 170531,
+      "orders": 277
+    },
+    {
+      "Date": "2025-08-24",
+      "revenue": 186052,
+      "orders": 305
+    },
+    {
+      "Date": "2025-08-25",
+      "revenue": 190035,
+      "orders": 294
+    },
+    {
+      "Date": "2025-08-26",
+      "revenue": 194175,
+      "orders": 312
+    },
+    {
+      "Date": "2025-08-27",
+      "revenue": 181263,
+      "orders": 308
+    },
+    {
+      "Date": "2025-08-28",
+      "revenue": 190883,
+      "orders": 304
+    },
+    {
+      "Date": "2025-08-29",
+      "revenue": 171507,
+      "orders": 279
+    },
+    {
+      "Date": "2025-08-30",
+      "revenue": 173354,
+      "orders": 288
+    },
+    {
+      "Date": "2025-08-31",
+      "revenue": 188717,
+      "orders": 295
+    },
+    {
+      "Date": "2025-09-01",
+      "revenue": 160918,
+      "orders": 268
+    },
+    {
+      "Date": "2025-09-02",
+      "revenue": 195154,
+      "orders": 317
+    },
+    {
+      "Date": "2025-09-03",
+      "revenue": 218907,
+      "orders": 342
+    },
+    {
+      "Date": "2025-09-04",
+      "revenue": 178388,
+      "orders": 259
+    },
+    {
+      "Date": "2025-09-05",
+      "revenue": 216723,
+      "orders": 329
+    },
+    {
+      "Date": "2025-09-06",
+      "revenue": 196170,
+      "orders": 321
+    },
+    {
+      "Date": "2025-09-07",
+      "revenue": 191528,
+      "orders": 292
+    },
+    {
+      "Date": "2025-09-08",
+      "revenue": 214778,
+      "orders": 321
+    },
+    {
+      "Date": "2025-09-09",
+      "revenue": 188238,
+      "orders": 311
+    },
+    {
+      "Date": "2025-09-10",
+      "revenue": 180788,
+      "orders": 305
+    },
+    {
+      "Date": "2025-09-11",
+      "revenue": 205736,
+      "orders": 307
+    },
+    {
+      "Date": "2025-09-12",
+      "revenue": 195531,
+      "orders": 307
+    },
+    {
+      "Date": "2025-09-13",
+      "revenue": 173334,
+      "orders": 269
+    },
+    {
+      "Date": "2025-09-14",
+      "revenue": 205749,
+      "orders": 326
+    },
+    {
+      "Date": "2025-09-15",
+      "revenue": 190873,
+      "orders": 285
+    },
+    {
+      "Date": "2025-09-16",
+      "revenue": 206662,
+      "orders": 332
+    },
+    {
+      "Date": "2025-09-17",
+      "revenue": 195258,
+      "orders": 301
+    },
+    {
+      "Date": "2025-09-18",
+      "revenue": 213445,
+      "orders": 306
+    },
+    {
+      "Date": "2025-09-19",
+      "revenue": 200768,
+      "orders": 295
+    },
+    {
+      "Date": "2025-09-20",
+      "revenue": 196740,
+      "orders": 304
+    },
+    {
+      "Date": "2025-09-21",
+      "revenue": 209103,
+      "orders": 325
+    },
+    {
+      "Date": "2025-09-22",
+      "revenue": 211661,
+      "orders": 335
+    },
+    {
+      "Date": "2025-09-23",
+      "revenue": 192573,
+      "orders": 316
+    },
+    {
+      "Date": "2025-09-24",
+      "revenue": 201592,
+      "orders": 314
+    },
+    {
+      "Date": "2025-09-25",
+      "revenue": 194156,
+      "orders": 300
+    },
+    {
+      "Date": "2025-09-26",
+      "revenue": 186853,
+      "orders": 305
+    },
+    {
+      "Date": "2025-09-27",
+      "revenue": 183577,
+      "orders": 315
+    },
+    {
+      "Date": "2025-09-28",
+      "revenue": 194180,
+      "orders": 299
+    },
+    {
+      "Date": "2025-09-29",
+      "revenue": 213845,
+      "orders": 317
+    },
+    {
+      "Date": "2025-09-30",
+      "revenue": 191561,
+      "orders": 314
+    },
+    {
+      "Date": "2025-10-01",
+      "revenue": 172892,
+      "orders": 288
+    },
+    {
+      "Date": "2025-10-02",
+      "revenue": 198304,
+      "orders": 327
+    },
+    {
+      "Date": "2025-10-03",
+      "revenue": 191570,
+      "orders": 307
+    },
+    {
+      "Date": "2025-10-04",
+      "revenue": 185847,
+      "orders": 301
+    },
+    {
+      "Date": "2025-10-05",
+      "revenue": 192935,
+      "orders": 292
+    },
+    {
+      "Date": "2025-10-06",
+      "revenue": 198590,
+      "orders": 303
+    },
+    {
+      "Date": "2025-10-07",
+      "revenue": 187662,
+      "orders": 303
+    },
+    {
+      "Date": "2025-10-08",
+      "revenue": 176513,
+      "orders": 275
+    },
+    {
+      "Date": "2025-10-09",
+      "revenue": 194968,
+      "orders": 309
+    },
+    {
+      "Date": "2025-10-10",
+      "revenue": 178563,
+      "orders": 292
+    },
+    {
+      "Date": "2025-10-11",
+      "revenue": 195310,
+      "orders": 337
+    },
+    {
+      "Date": "2025-10-12",
+      "revenue": 194300,
+      "orders": 311
+    },
+    {
+      "Date": "2025-10-13",
+      "revenue": 195041,
+      "orders": 306
+    },
+    {
+      "Date": "2025-10-14",
+      "revenue": 184787,
+      "orders": 290
+    },
+    {
+      "Date": "2025-10-15",
+      "revenue": 195750,
+      "orders": 295
+    },
+    {
+      "Date": "2025-10-16",
+      "revenue": 204155,
+      "orders": 332
+    },
+    {
+      "Date": "2025-10-17",
+      "revenue": 180530,
+      "orders": 287
+    },
+    {
+      "Date": "2025-10-18",
+      "revenue": 201483,
+      "orders": 300
+    },
+    {
+      "Date": "2025-10-19",
+      "revenue": 184746,
+      "orders": 299
+    },
+    {
+      "Date": "2025-10-20",
+      "revenue": 160686,
+      "orders": 286
+    },
+    {
+      "Date": "2025-10-21",
+      "revenue": 184458,
+      "orders": 286
+    },
+    {
+      "Date": "2025-10-22",
+      "revenue": 199543,
+      "orders": 307
+    },
+    {
+      "Date": "2025-10-23",
+      "revenue": 192943,
+      "orders": 297
+    },
+    {
+      "Date": "2025-10-24",
+      "revenue": 199087,
+      "orders": 307
+    },
+    {
+      "Date": "2025-10-25",
+      "revenue": 178033,
+      "orders": 290
+    },
+    {
+      "Date": "2025-10-26",
+      "revenue": 200485,
+      "orders": 323
+    },
+    {
+      "Date": "2025-10-27",
+      "revenue": 229186,
+      "orders": 317
+    },
+    {
+      "Date": "2025-10-28",
+      "revenue": 191747,
+      "orders": 300
+    },
+    {
+      "Date": "2025-10-29",
+      "revenue": 223573,
+      "orders": 337
+    },
+    {
+      "Date": "2025-10-30",
+      "revenue": 171067,
+      "orders": 296
+    },
+    {
+      "Date": "2025-10-31",
+      "revenue": 206496,
+      "orders": 337
+    },
+    {
+      "Date": "2025-11-01",
+      "revenue": 181069,
+      "orders": 295
+    },
+    {
+      "Date": "2025-11-02",
+      "revenue": 226221,
+      "orders": 339
+    },
+    {
+      "Date": "2025-11-03",
+      "revenue": 182103,
+      "orders": 276
+    },
+    {
+      "Date": "2025-11-04",
+      "revenue": 174366,
+      "orders": 283
+    },
+    {
+      "Date": "2025-11-05",
+      "revenue": 192893,
+      "orders": 317
+    },
+    {
+      "Date": "2025-11-06",
+      "revenue": 199143,
+      "orders": 312
+    },
+    {
+      "Date": "2025-11-07",
+      "revenue": 220801,
+      "orders": 321
+    },
+    {
+      "Date": "2025-11-08",
+      "revenue": 185599,
+      "orders": 309
+    },
+    {
+      "Date": "2025-11-09",
+      "revenue": 190939,
+      "orders": 300
+    },
+    {
+      "Date": "2025-11-10",
+      "revenue": 202497,
+      "orders": 308
+    },
+    {
+      "Date": "2025-11-11",
+      "revenue": 213071,
+      "orders": 315
+    },
+    {
+      "Date": "2025-11-12",
+      "revenue": 180209,
+      "orders": 286
+    },
+    {
+      "Date": "2025-11-13",
+      "revenue": 191266,
+      "orders": 312
+    },
+    {
+      "Date": "2025-11-14",
+      "revenue": 190208,
+      "orders": 299
+    },
+    {
+      "Date": "2025-11-15",
+      "revenue": 186666,
+      "orders": 310
+    },
+    {
+      "Date": "2025-11-16",
+      "revenue": 179617,
+      "orders": 293
+    },
+    {
+      "Date": "2025-11-17",
+      "revenue": 199840,
+      "orders": 293
+    },
+    {
+      "Date": "2025-11-18",
+      "revenue": 209244,
+      "orders": 341
+    },
+    {
+      "Date": "2025-11-19",
+      "revenue": 171459,
+      "orders": 293
+    },
+    {
+      "Date": "2025-11-20",
+      "revenue": 188012,
+      "orders": 299
+    },
+    {
+      "Date": "2025-11-21",
+      "revenue": 182968,
+      "orders": 275
+    },
+    {
+      "Date": "2025-11-22",
+      "revenue": 185634,
+      "orders": 307
+    },
+    {
+      "Date": "2025-11-23",
+      "revenue": 194431,
+      "orders": 295
+    },
+    {
+      "Date": "2025-11-24",
+      "revenue": 179860,
+      "orders": 286
+    },
+    {
+      "Date": "2025-11-25",
+      "revenue": 201087,
+      "orders": 311
+    },
+    {
+      "Date": "2025-11-26",
+      "revenue": 188752,
+      "orders": 317
+    },
+    {
+      "Date": "2025-11-27",
+      "revenue": 155107,
+      "orders": 254
+    },
+    {
+      "Date": "2025-11-28",
+      "revenue": 201241,
+      "orders": 300
+    },
+    {
+      "Date": "2025-11-29",
+      "revenue": 191125,
+      "orders": 274
+    },
+    {
+      "Date": "2025-11-30",
+      "revenue": 209134,
+      "orders": 309
+    },
+    {
+      "Date": "2025-12-01",
+      "revenue": 194134,
+      "orders": 319
+    },
+    {
+      "Date": "2025-12-02",
+      "revenue": 190036,
+      "orders": 303
+    },
+    {
+      "Date": "2025-12-03",
+      "revenue": 187596,
+      "orders": 282
+    },
+    {
+      "Date": "2025-12-04",
+      "revenue": 207435,
+      "orders": 320
+    },
+    {
+      "Date": "2025-12-05",
+      "revenue": 185083,
+      "orders": 307
+    },
+    {
+      "Date": "2025-12-06",
+      "revenue": 179650,
+      "orders": 288
+    },
+    {
+      "Date": "2025-12-07",
+      "revenue": 163786,
+      "orders": 280
+    },
+    {
+      "Date": "2025-12-08",
+      "revenue": 203412,
+      "orders": 317
+    },
+    {
+      "Date": "2025-12-09",
+      "revenue": 191466,
+      "orders": 304
+    },
+    {
+      "Date": "2025-12-10",
+      "revenue": 180134,
+      "orders": 298
+    },
+    {
+      "Date": "2025-12-11",
+      "revenue": 193305,
+      "orders": 305
+    },
+    {
+      "Date": "2025-12-12",
+      "revenue": 181317,
+      "orders": 299
+    },
+    {
+      "Date": "2025-12-13",
+      "revenue": 198377,
+      "orders": 305
+    },
+    {
+      "Date": "2025-12-14",
+      "revenue": 206565,
+      "orders": 307
+    },
+    {
+      "Date": "2025-12-15",
+      "revenue": 202662,
+      "orders": 332
+    },
+    {
+      "Date": "2025-12-16",
+      "revenue": 184510,
+      "orders": 271
+    },
+    {
+      "Date": "2025-12-17",
+      "revenue": 175989,
+      "orders": 283
+    },
+    {
+      "Date": "2025-12-18",
+      "revenue": 168821,
+      "orders": 269
+    },
+    {
+      "Date": "2025-12-19",
+      "revenue": 181924,
+      "orders": 292
+    },
+    {
+      "Date": "2025-12-20",
+      "revenue": 167314,
+      "orders": 271
+    },
+    {
+      "Date": "2025-12-21",
+      "revenue": 189424,
+      "orders": 282
+    },
+    {
+      "Date": "2025-12-22",
+      "revenue": 193075,
+      "orders": 297
+    },
+    {
+      "Date": "2025-12-23",
+      "revenue": 204920,
+      "orders": 327
+    },
+    {
+      "Date": "2025-12-24",
+      "revenue": 186291,
+      "orders": 311
+    },
+    {
+      "Date": "2025-12-25",
+      "revenue": 175295,
+      "orders": 290
+    },
+    {
+      "Date": "2025-12-26",
+      "revenue": 209774,
+      "orders": 328
+    },
+    {
+      "Date": "2025-12-27",
+      "revenue": 206051,
+      "orders": 342
+    },
+    {
+      "Date": "2025-12-28",
+      "revenue": 195355,
+      "orders": 322
+    },
+    {
+      "Date": "2025-12-29",
+      "revenue": 186478,
+      "orders": 300
+    },
+    {
+      "Date": "2025-12-30",
+      "revenue": 190414,
+      "orders": 299
+    },
+    {
+      "Date": "2025-12-31",
+      "revenue": 200062,
+      "orders": 307
+    },
+    {
+      "Date": "2026-01-01",
+      "revenue": 196418,
+      "orders": 315
+    },
+    {
+      "Date": "2026-01-02",
+      "revenue": 178843,
+      "orders": 287
+    },
+    {
+      "Date": "2026-01-03",
+      "revenue": 190356,
+      "orders": 291
+    },
+    {
+      "Date": "2026-01-04",
+      "revenue": 172136,
+      "orders": 270
+    },
+    {
+      "Date": "2026-01-05",
+      "revenue": 199667,
+      "orders": 317
+    },
+    {
+      "Date": "2026-01-06",
+      "revenue": 188565,
+      "orders": 294
+    },
+    {
+      "Date": "2026-01-07",
+      "revenue": 168704,
+      "orders": 273
+    },
+    {
+      "Date": "2026-01-08",
+      "revenue": 174700,
+      "orders": 281
+    },
+    {
+      "Date": "2026-01-09",
+      "revenue": 194717,
+      "orders": 325
+    },
+    {
+      "Date": "2026-01-10",
+      "revenue": 182678,
+      "orders": 311
+    },
+    {
+      "Date": "2026-01-11",
+      "revenue": 185951,
+      "orders": 288
+    },
+    {
+      "Date": "2026-01-12",
+      "revenue": 161424,
+      "orders": 280
+    },
+    {
+      "Date": "2026-01-13",
+      "revenue": 190868,
+      "orders": 298
+    },
+    {
+      "Date": "2026-01-14",
+      "revenue": 221841,
+      "orders": 326
+    },
+    {
+      "Date": "2026-01-15",
+      "revenue": 163019,
+      "orders": 283
+    },
+    {
+      "Date": "2026-01-16",
+      "revenue": 208899,
+      "orders": 319
+    },
+    {
+      "Date": "2026-01-17",
+      "revenue": 226884,
+      "orders": 348
+    },
+    {
+      "Date": "2026-01-18",
+      "revenue": 172516,
+      "orders": 287
+    },
+    {
+      "Date": "2026-01-19",
+      "revenue": 154943,
+      "orders": 254
+    },
+    {
+      "Date": "2026-01-20",
+      "revenue": 192269,
+      "orders": 309
+    },
+    {
+      "Date": "2026-01-21",
+      "revenue": 181237,
+      "orders": 273
+    },
+    {
+      "Date": "2026-01-22",
+      "revenue": 205458,
+      "orders": 319
+    },
+    {
+      "Date": "2026-01-23",
+      "revenue": 187710,
+      "orders": 305
+    },
+    {
+      "Date": "2026-01-24",
+      "revenue": 203884,
+      "orders": 314
+    },
+    {
+      "Date": "2026-01-25",
+      "revenue": 220988,
+      "orders": 327
+    },
+    {
+      "Date": "2026-01-26",
+      "revenue": 176942,
+      "orders": 272
+    },
+    {
+      "Date": "2026-01-27",
+      "revenue": 195973,
+      "orders": 315
+    },
+    {
+      "Date": "2026-01-28",
+      "revenue": 174491,
+      "orders": 299
+    },
+    {
+      "Date": "2026-01-29",
+      "revenue": 224770,
+      "orders": 331
+    },
+    {
+      "Date": "2026-01-30",
+      "revenue": 194257,
+      "orders": 303
+    },
+    {
+      "Date": "2026-01-31",
+      "revenue": 191800,
+      "orders": 288
+    },
+    {
+      "Date": "2026-02-01",
+      "revenue": 176504,
+      "orders": 295
+    },
+    {
+      "Date": "2026-02-02",
+      "revenue": 174662,
+      "orders": 283
+    },
+    {
+      "Date": "2026-02-03",
+      "revenue": 176629,
+      "orders": 281
+    },
+    {
+      "Date": "2026-02-04",
+      "revenue": 160679,
+      "orders": 284
+    },
+    {
+      "Date": "2026-02-05",
+      "revenue": 181661,
+      "orders": 281
+    },
+    {
+      "Date": "2026-02-06",
+      "revenue": 214037,
+      "orders": 311
+    },
+    {
+      "Date": "2026-02-07",
+      "revenue": 174817,
+      "orders": 286
+    },
+    {
+      "Date": "2026-02-08",
+      "revenue": 214203,
+      "orders": 331
+    },
+    {
+      "Date": "2026-02-09",
+      "revenue": 182681,
+      "orders": 295
+    },
+    {
+      "Date": "2026-02-10",
+      "revenue": 176258,
+      "orders": 299
+    },
+    {
+      "Date": "2026-02-11",
+      "revenue": 186904,
+      "orders": 295
+    },
+    {
+      "Date": "2026-02-12",
+      "revenue": 179629,
+      "orders": 274
+    },
+    {
+      "Date": "2026-02-13",
+      "revenue": 231506,
+      "orders": 363
+    },
+    {
+      "Date": "2026-02-14",
+      "revenue": 193026,
+      "orders": 317
+    },
+    {
+      "Date": "2026-02-15",
+      "revenue": 189434,
+      "orders": 311
+    },
+    {
+      "Date": "2026-02-16",
+      "revenue": 176800,
+      "orders": 298
+    },
+    {
+      "Date": "2026-02-17",
+      "revenue": 206824,
+      "orders": 325
+    },
+    {
+      "Date": "2026-02-18",
+      "revenue": 173327,
+      "orders": 271
+    },
+    {
+      "Date": "2026-02-19",
+      "revenue": 188525,
+      "orders": 310
+    },
+    {
+      "Date": "2026-02-20",
+      "revenue": 190427,
+      "orders": 308
+    },
+    {
+      "Date": "2026-02-21",
+      "revenue": 179509,
+      "orders": 292
+    },
+    {
+      "Date": "2026-02-22",
+      "revenue": 193206,
+      "orders": 307
+    },
+    {
+      "Date": "2026-02-23",
+      "revenue": 214627,
+      "orders": 336
+    },
+    {
+      "Date": "2026-02-24",
+      "revenue": 181606,
+      "orders": 300
+    },
+    {
+      "Date": "2026-02-25",
+      "revenue": 183036,
+      "orders": 290
+    },
+    {
+      "Date": "2026-02-26",
+      "revenue": 176371,
+      "orders": 292
+    },
+    {
+      "Date": "2026-02-27",
+      "revenue": 193459,
+      "orders": 308
+    },
+    {
+      "Date": "2026-02-28",
+      "revenue": 176661,
+      "orders": 280
+    },
+    {
+      "Date": "2026-03-01",
+      "revenue": 178808,
+      "orders": 284
+    },
+    {
+      "Date": "2026-03-02",
+      "revenue": 191437,
+      "orders": 299
+    },
+    {
+      "Date": "2026-03-03",
+      "revenue": 179445,
+      "orders": 295
+    },
+    {
+      "Date": "2026-03-04",
+      "revenue": 171031,
+      "orders": 288
+    },
+    {
+      "Date": "2026-03-05",
+      "revenue": 217784,
+      "orders": 340
+    },
+    {
+      "Date": "2026-03-06",
+      "revenue": 201561,
+      "orders": 328
+    },
+    {
+      "Date": "2026-03-07",
+      "revenue": 196786,
+      "orders": 310
+    },
+    {
+      "Date": "2026-03-08",
+      "revenue": 167438,
+      "orders": 286
+    },
+    {
+      "Date": "2026-03-09",
+      "revenue": 166224,
+      "orders": 292
+    },
+    {
+      "Date": "2026-03-10",
+      "revenue": 184230,
+      "orders": 288
+    },
+    {
+      "Date": "2026-03-11",
+      "revenue": 189198,
+      "orders": 312
+    },
+    {
+      "Date": "2026-03-12",
+      "revenue": 196090,
+      "orders": 300
+    },
+    {
+      "Date": "2026-03-13",
+      "revenue": 195520,
+      "orders": 299
+    },
+    {
+      "Date": "2026-03-14",
+      "revenue": 188086,
+      "orders": 314
+    },
+    {
+      "Date": "2026-03-15",
+      "revenue": 187534,
+      "orders": 312
+    },
+    {
+      "Date": "2026-03-16",
+      "revenue": 184217,
+      "orders": 313
+    },
+    {
+      "Date": "2026-03-17",
+      "revenue": 184269,
+      "orders": 290
+    },
+    {
+      "Date": "2026-03-18",
+      "revenue": 164725,
+      "orders": 300
+    },
+    {
+      "Date": "2026-03-19",
+      "revenue": 187812,
+      "orders": 284
+    },
+    {
+      "Date": "2026-03-20",
+      "revenue": 186492,
+      "orders": 302
+    },
+    {
+      "Date": "2026-03-21",
+      "revenue": 175549,
+      "orders": 286
+    },
+    {
+      "Date": "2026-03-22",
+      "revenue": 189706,
+      "orders": 297
+    },
+    {
+      "Date": "2026-03-23",
+      "revenue": 174447,
+      "orders": 269
+    },
+    {
+      "Date": "2026-03-24",
+      "revenue": 159159,
+      "orders": 273
+    },
+    {
+      "Date": "2026-03-25",
+      "revenue": 211897,
+      "orders": 317
+    },
+    {
+      "Date": "2026-03-26",
+      "revenue": 195007,
+      "orders": 320
+    },
+    {
+      "Date": "2026-03-27",
+      "revenue": 190919,
+      "orders": 320
+    },
+    {
+      "Date": "2026-03-28",
+      "revenue": 175991,
+      "orders": 300
+    },
+    {
+      "Date": "2026-03-29",
+      "revenue": 212577,
+      "orders": 317
+    },
+    {
+      "Date": "2026-03-30",
+      "revenue": 201794,
+      "orders": 314
+    },
+    {
+      "Date": "2026-03-31",
+      "revenue": 185184,
+      "orders": 305
+    },
+    {
+      "Date": "2026-04-01",
+      "revenue": 197541,
+      "orders": 299
+    },
+    {
+      "Date": "2026-04-02",
+      "revenue": 173825,
+      "orders": 287
+    },
+    {
+      "Date": "2026-04-03",
+      "revenue": 175048,
+      "orders": 279
+    },
+    {
+      "Date": "2026-04-04",
+      "revenue": 164405,
+      "orders": 264
+    },
+    {
+      "Date": "2026-04-05",
+      "revenue": 172939,
+      "orders": 273
+    },
+    {
+      "Date": "2026-04-06",
+      "revenue": 205936,
+      "orders": 317
+    },
+    {
+      "Date": "2026-04-07",
+      "revenue": 188234,
+      "orders": 293
+    },
+    {
+      "Date": "2026-04-08",
+      "revenue": 201328,
+      "orders": 321
+    },
+    {
+      "Date": "2026-04-09",
+      "revenue": 187808,
+      "orders": 305
+    },
+    {
+      "Date": "2026-04-10",
+      "revenue": 176546,
+      "orders": 282
+    },
+    {
+      "Date": "2026-04-11",
+      "revenue": 198773,
+      "orders": 320
+    },
+    {
+      "Date": "2026-04-12",
+      "revenue": 204805,
+      "orders": 328
+    },
+    {
+      "Date": "2026-04-13",
+      "revenue": 169109,
+      "orders": 277
+    },
+    {
+      "Date": "2026-04-14",
+      "revenue": 188894,
+      "orders": 312
+    },
+    {
+      "Date": "2026-04-15",
+      "revenue": 207920,
+      "orders": 316
+    },
+    {
+      "Date": "2026-04-16",
+      "revenue": 204384,
+      "orders": 301
+    },
+    {
+      "Date": "2026-04-17",
+      "revenue": 196996,
+      "orders": 293
+    },
+    {
+      "Date": "2026-04-18",
+      "revenue": 204901,
+      "orders": 320
+    },
+    {
+      "Date": "2026-04-19",
+      "revenue": 183296,
+      "orders": 291
+    },
+    {
+      "Date": "2026-04-20",
+      "revenue": 184141,
+      "orders": 301
+    },
+    {
+      "Date": "2026-04-21",
+      "revenue": 185880,
+      "orders": 280
+    },
+    {
+      "Date": "2026-04-22",
+      "revenue": 180687,
+      "orders": 307
+    },
+    {
+      "Date": "2026-04-23",
+      "revenue": 176263,
+      "orders": 302
+    },
+    {
+      "Date": "2026-04-24",
+      "revenue": 202584,
+      "orders": 322
+    },
+    {
+      "Date": "2026-04-25",
+      "revenue": 193684,
+      "orders": 306
+    },
+    {
+      "Date": "2026-04-26",
+      "revenue": 191763,
+      "orders": 294
+    },
+    {
+      "Date": "2026-04-27",
+      "revenue": 200257,
+      "orders": 310
+    },
+    {
+      "Date": "2026-04-28",
+      "revenue": 175472,
+      "orders": 285
+    },
+    {
+      "Date": "2026-04-29",
+      "revenue": 170926,
+      "orders": 292
+    },
+    {
+      "Date": "2026-04-30",
+      "revenue": 201788,
+      "orders": 322
+    },
+    {
+      "Date": "2026-05-01",
+      "revenue": 199892,
+      "orders": 302
+    },
+    {
+      "Date": "2026-05-02",
+      "revenue": 159971,
+      "orders": 290
+    },
+    {
+      "Date": "2026-05-03",
+      "revenue": 181151,
+      "orders": 291
+    },
+    {
+      "Date": "2026-05-04",
+      "revenue": 184574,
+      "orders": 305
+    },
+    {
+      "Date": "2026-05-05",
+      "revenue": 206533,
+      "orders": 328
+    },
+    {
+      "Date": "2026-05-06",
+      "revenue": 189428,
+      "orders": 298
+    },
+    {
+      "Date": "2026-05-07",
+      "revenue": 219946,
+      "orders": 336
+    },
+    {
+      "Date": "2026-05-08",
+      "revenue": 192863,
+      "orders": 296
+    },
+    {
+      "Date": "2026-05-09",
+      "revenue": 198896,
+      "orders": 327
+    },
+    {
+      "Date": "2026-05-10",
+      "revenue": 161995,
+      "orders": 277
+    },
+    {
+      "Date": "2026-05-11",
+      "revenue": 196500,
+      "orders": 307
+    },
+    {
+      "Date": "2026-05-12",
+      "revenue": 197779,
+      "orders": 317
+    },
+    {
+      "Date": "2026-05-13",
+      "revenue": 210814,
+      "orders": 327
+    },
+    {
+      "Date": "2026-05-14",
+      "revenue": 169132,
+      "orders": 280
+    },
+    {
+      "Date": "2026-05-15",
+      "revenue": 184729,
+      "orders": 310
+    },
+    {
+      "Date": "2026-05-16",
+      "revenue": 205030,
+      "orders": 327
+    },
+    {
+      "Date": "2026-05-17",
+      "revenue": 177757,
+      "orders": 289
+    },
+    {
+      "Date": "2026-05-18",
+      "revenue": 198646,
+      "orders": 308
+    },
+    {
+      "Date": "2026-05-19",
+      "revenue": 206244,
+      "orders": 325
+    },
+    {
+      "Date": "2026-05-20",
+      "revenue": 184467,
+      "orders": 297
+    },
+    {
+      "Date": "2026-05-21",
+      "revenue": 176651,
+      "orders": 287
+    },
+    {
+      "Date": "2026-05-22",
+      "revenue": 189449,
+      "orders": 292
+    },
+    {
+      "Date": "2026-05-23",
+      "revenue": 184882,
+      "orders": 301
+    },
+    {
+      "Date": "2026-05-24",
+      "revenue": 208368,
+      "orders": 328
+    },
+    {
+      "Date": "2026-05-25",
+      "revenue": 180082,
+      "orders": 279
+    },
+    {
+      "Date": "2026-05-26",
+      "revenue": 195642,
+      "orders": 318
+    },
+    {
+      "Date": "2026-05-27",
+      "revenue": 219596,
+      "orders": 355
+    },
+    {
+      "Date": "2026-05-28",
+      "revenue": 210964,
+      "orders": 326
+    },
+    {
+      "Date": "2026-05-29",
+      "revenue": 186507,
+      "orders": 311
+    },
+    {
+      "Date": "2026-05-30",
+      "revenue": 202723,
+      "orders": 307
+    },
+    {
+      "Date": "2026-05-31",
+      "revenue": 178967,
+      "orders": 288
+    },
+    {
+      "Date": "2026-06-01",
+      "revenue": 188597,
+      "orders": 295
+    },
+    {
+      "Date": "2026-06-02",
+      "revenue": 211834,
+      "orders": 330
+    },
+    {
+      "Date": "2026-06-03",
+      "revenue": 213711,
+      "orders": 319
+    },
+    {
+      "Date": "2026-06-04",
+      "revenue": 183615,
+      "orders": 287
+    },
+    {
+      "Date": "2026-06-05",
+      "revenue": 213850,
+      "orders": 328
+    },
+    {
+      "Date": "2026-06-06",
+      "revenue": 193156,
+      "orders": 302
+    },
+    {
+      "Date": "2026-06-07",
+      "revenue": 197128,
+      "orders": 335
+    },
+    {
+      "Date": "2026-06-08",
+      "revenue": 197189,
+      "orders": 317
+    },
+    {
+      "Date": "2026-06-09",
+      "revenue": 201377,
+      "orders": 319
+    },
+    {
+      "Date": "2026-06-10",
+      "revenue": 194143,
+      "orders": 300
+    },
+    {
+      "Date": "2026-06-11",
+      "revenue": 192790,
+      "orders": 303
+    },
+    {
+      "Date": "2026-06-12",
+      "revenue": 188721,
+      "orders": 313
+    },
+    {
+      "Date": "2026-06-13",
+      "revenue": 169461,
+      "orders": 282
+    },
+    {
+      "Date": "2026-06-14",
+      "revenue": 194332,
+      "orders": 309
+    },
+    {
+      "Date": "2026-06-15",
+      "revenue": 188261,
+      "orders": 304
+    },
+    {
+      "Date": "2026-06-16",
+      "revenue": 185859,
+      "orders": 284
+    }
+  ],
+  "hourly_trends": [
+    {
+      "Hour": 11,
+      "revenue": 2618180,
+      "orders": 4171
+    },
+    {
+      "Hour": 12,
+      "revenue": 7008551,
+      "orders": 11133
+    },
+    {
+      "Hour": 13,
+      "revenue": 8047993,
+      "orders": 12717
+    },
+    {
+      "Hour": 14,
+      "revenue": 4492911,
+      "orders": 7151
+    },
+    {
+      "Hour": 15,
+      "revenue": 2757297,
+      "orders": 4382
+    },
+    {
+      "Hour": 16,
+      "revenue": 2651755,
+      "orders": 4210
+    },
+    {
+      "Hour": 17,
+      "revenue": 3676344,
+      "orders": 5725
+    },
+    {
+      "Hour": 18,
+      "revenue": 5365436,
+      "orders": 8503
+    },
+    {
+      "Hour": 19,
+      "revenue": 7890202,
+      "orders": 12769
+    },
+    {
+      "Hour": 20,
+      "revenue": 8935175,
+      "orders": 14163
+    },
+    {
+      "Hour": 21,
+      "revenue": 8082351,
+      "orders": 12775
+    },
+    {
+      "Hour": 22,
+      "revenue": 5260763,
+      "orders": 8467
+    },
+    {
+      "Hour": 23,
+      "revenue": 2693994,
+      "orders": 4312
+    }
+  ]
+}
