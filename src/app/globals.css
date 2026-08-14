@@ -36,3 +36,10 @@ body {
   display: flex;
   width: max-content;
 }
+
+/* Kid-friendly, easy-to-read ticker speed for login page */
+.animate-marquee-slow {
+  animation: marquee 100s linear infinite;
+  display: flex;
+  width: max-content;
+}

@@ -48,6 +48,34 @@ An executive-level, web-based analytics dashboard built for **California Burrito
 
 ---
 
+## 🚶 App Walkthrough
+
+### 1. Login Page (`/login`)
+- **Slow marquee ticker**: The top banner scrolls at a kid-friendly, easy-to-read pace (~100 seconds per cycle) so every message is readable on mobile and desktop.
+- **Fixed header**: The marquee and mini nav bar stay pinned at the top — they no longer scroll away when interacting on mobile.
+- **No-scroll mobile layout**: The login page fits within one screen height (`100dvh`) on phones — no vertical scrolling needed to reach the sign-in button.
+- **Demo login**: Credentials are pre-filled. Click **"Just press me"** to enter the dashboard instantly.
+- **Taco footer**: A fun bottom banner reads *"I love taco · California Burrito tacos are elite · I want to eat taco daily"* — because even analysts deserve a sense of humor 🌮
+
+### 2. Dashboard (`/dashboard`)
+- **KPI cards** at the top show total revenue, orders, AOV, and items sold.
+- **Filter bar** lets you slice by outlet, category, order type, settlement channel, and date range — all charts update live.
+- **14 Recharts visualizations** including daily trends, outlet breakdown, category share, top sellers, payment mix, and hourly heatmap.
+- **BurritoGPT** — voice-enabled AI chatbot for natural-language analytics questions.
+- **What-If Simulator** — adjust variables to forecast revenue impact.
+- **CSV export** — download filtered data in one click.
+
+### 3. Profile Page (`/profile`)
+- View your session username and toggle light/dark theme.
+- Quick links back to dashboard or logout.
+
+### Quick Start Flow
+```
+Open /login → Click "Just press me" → Explore dashboard → Ask BurritoGPT → Export CSV → Profile → Logout
+```
+
+---
+
 ## ⚙️ Setup & Local Running Instructions
 
 ### Prerequisites
