@@ -1,5 +1,6 @@
 {
  "repo": "california-burrito-analytics",
  "built_at": "2027-01-01",
- "changes": 25
+ "changes": 25,
+ "phase2": true
 }
