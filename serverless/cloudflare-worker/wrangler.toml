@@ -1,0 +1,6 @@
+name = "california-burrito-analytics-api"
+main = "worker.js"
+compatibility_date = "2027-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://california-burrito-analytics.pages.dev"

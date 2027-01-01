@@ -21,3 +21,10 @@ Thumbs.db
 .idea/
 
 .vercel
+
+.DS_Store
+.env
+.env.*
+*.log
+__pycache__/
+.monetization-tmp/
